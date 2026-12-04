@@ -47,6 +47,23 @@ Children play on the servers this was built for. [docs/kids-first.md](docs/kids-
 
 Each profile shows its state in words with a symbol: ✔ On, + Will be added, − Will be removed, ○ Off, or ↳ Comes from another group. On and added are aqua, removed is gold. So the menu reads the same without color, and it avoids the red and green that color-blind players most often can't tell apart. Results in chat start with ✔, and errors with ✘. The menu shows up to 14 main profiles and 14 extras. If there are more, it says so, and the rest still work from the console.
 
+## Works with
+
+**Requires**
+
+Requires nothing else.
+
+**Works with**
+
+None of these are needed for Sheriff to work.
+
+- **LuckPerms**: loads without it, but refuses every change until LuckPerms is running.
+- **WelcomeWagon**: checks an invite's profiles when it's made and applies them when it's used.
+
+**Required by**
+
+Nothing requires it.
+
 ## Install
 
 1. Put `Sheriff-<version>.jar` in `plugins/`, next to LuckPerms.
