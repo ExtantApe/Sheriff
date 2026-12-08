@@ -17,7 +17,7 @@ repositories {
 }
 
 val paperApi = "io.papermc.paper:paper-api:26.1.2.build.74-stable"
-val luckPermsApi = "net.luckperms:api:5.4"
+val luckPermsApi = "net.luckperms:api:5.5"
 
 dependencies {
     compileOnly(paperApi)
@@ -26,7 +26,7 @@ dependencies {
 
     testImplementation(paperApi)
     testImplementation(luckPermsApi)
-    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
