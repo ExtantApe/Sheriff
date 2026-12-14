@@ -53,6 +53,7 @@ tasks.shadowJar {
     archiveBaseName.set("Sheriff")
     archiveClassifier.set("")
     from("LICENSE")
+    from("NOTICE")
     relocate("com.extantape.signalbox", "com.extantape.sheriff.libs.signalbox")
 }
 tasks.jar { enabled = false }
