@@ -32,7 +32,7 @@ public final class Planner {
 
     public static Plan plan(Settings settings, GroupStore store, GroupStore.UserState state,
                             Set<String> addIds, Set<String> removeIds, Set<String> confirmed) {
-        if (!settings.ok()) return Plan.refuse("config_broken", "Sheriff's config is broken, so nothing was changed.");
+        if (!settings.ok()) return Plan.refuse("config_broken", "Sheriff's config is broken. No changes.");
         for (String id : addIds) if (removeIds.contains(id))
             return Plan.refuse("conflict", "You asked to add and remove " + id + " at once, so nothing was changed.");
         Set<String> all = new LinkedHashSet<>(addIds);

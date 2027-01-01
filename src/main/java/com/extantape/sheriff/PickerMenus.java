@@ -270,7 +270,7 @@ final class PickerMenus implements Listener {
         if (slot == CANCEL) {
             m.phase = Phase.DONE;
             Bukkit.getScheduler().runTask(plugin, () -> admin.closeInventory());
-            admin.sendMessage(PlayerCommands.plain("Closed. Nothing was changed."));
+            admin.sendMessage(PlayerCommands.plain("Menu closed. Nothing changed."));
             return;
         }
         if (slot == CONFIRM) {
@@ -341,7 +341,7 @@ final class PickerMenus implements Listener {
         open.remove(m.admin);
         if ((m.phase == Phase.PICK || m.phase == Phase.CONFIRM) && event.getPlayer() instanceof Player p
                 && (!m.adds().isEmpty() || !m.removes().isEmpty() || m.approving)) {
-            p.sendMessage(PlayerCommands.plain("Closed. Nothing was changed."));
+            p.sendMessage(PlayerCommands.plain("Menu closed. Nothing changed."));
         }
         if (m.phase == Phase.PICK || m.phase == Phase.CONFIRM) m.phase = Phase.DONE;
     }

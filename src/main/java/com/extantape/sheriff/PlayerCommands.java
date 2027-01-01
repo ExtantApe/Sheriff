@@ -58,13 +58,13 @@ final class PlayerCommands {
             sender.sendMessage(plain("The menu is for players. From the console, use: sheriff apply <request-id> <uuid> <name> +profile -profile"));
             return;
         }
-        if (!plugin.settings().ok()) { sender.sendMessage(bad("Sheriff's config is broken, so it can't change anything right now. " + plugin.settings().problems().get(0))); return; }
-        if (!plugin.store().ready()) { sender.sendMessage(bad("LuckPerms isn't running, so Sheriff can't change anyone's profiles right now.")); return; }
+        if (!plugin.settings().ok()) { sender.sendMessage(bad("Sheriff's config is broken. No changes. " + plugin.settings().problems().get(0))); return; }
+        if (!plugin.store().ready()) { sender.sendMessage(bad("LuckPerms is off. Nothing changed.")); return; }
 
         sender.sendMessage(plain("Looking up " + args[0] + "…"));
         resolve(sender, args[0], who -> {
             if (sender instanceof Player p && p.getUniqueId().equals(who.id()) && edit) {
-                sender.sendMessage(bad("You can't approve yourself or change your own profiles. Ask another admin."));
+                sender.sendMessage(bad("You can't approve or change your own access."));
                 return;
             }
             // Said before the menu opens, so nobody picks profiles for a name that will be refused. ChangeService
