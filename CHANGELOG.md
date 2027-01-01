@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Shorter player messages, all now fit on one chat line apart from a broken-config reply, which still ends with the config problem itself: the world-closed line, LuckPerms off, menu closed, the refusal to change your own access, and the broken-config replies. Only wording changed; every refusal still happens where it did. Tested: unit tests (`./gradlew build`, 53) and the leak check. Not tested: the acceptance bot suite (its expected strings were updated but not run) and a real game client.
+- Shorter player messages for the world-closed line, LuckPerms being off, a closed menu, the refusal to approve or edit your own access, and the broken-config replies. Each still says nothing changed where it did before, the world-closed line still says you are back in the lobby and your things are safe, and the self-approval refusal still says to ask another admin. Most fit one chat line. Two can run longer: the world-closed line with a long world name (333 px for `survival`), and a broken-config reply, which ends with the config problem itself. Only wording changed; every refusal still happens where it did. Unit tests (53) and the leak check passed on the first pass; CI runs the build for the follow-up. Not tested: the acceptance bot suite (its expected strings were updated but not run) and a real game client.
 
 ## 0.5.1
 

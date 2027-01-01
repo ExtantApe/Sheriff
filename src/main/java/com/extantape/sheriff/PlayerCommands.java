@@ -64,7 +64,7 @@ final class PlayerCommands {
         sender.sendMessage(plain("Looking up " + args[0] + "…"));
         resolve(sender, args[0], who -> {
             if (sender instanceof Player p && p.getUniqueId().equals(who.id()) && edit) {
-                sender.sendMessage(bad("You can't approve or change your own access."));
+                sender.sendMessage(bad("You can't approve or edit your own access. Ask another admin."));
                 return;
             }
             // Said before the menu opens, so nobody picks profiles for a name that will be refused. ChangeService

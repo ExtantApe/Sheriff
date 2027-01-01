@@ -98,7 +98,7 @@ public final class ChangeService {
             if (!r.actor().isConsole()) {
                 Player admin = Bukkit.getPlayer(r.actor().uuid());
                 if (admin == null || !mayApprove(admin)) return new String[]{"not_permitted", "You don't have permission to approve people or change profiles."};
-                if (admin.getUniqueId().equals(r.target())) return new String[]{"self", "You can't approve or change your own access."};
+                if (admin.getUniqueId().equals(r.target())) return new String[]{"self", "You can't approve or edit your own access. Ask another admin."};
             }
             boolean listed = Bukkit.getOfflinePlayer(r.target()).isWhitelisted();
             // Someone new on an offline server: their name must not match a whitelisted one apart from capitals.
