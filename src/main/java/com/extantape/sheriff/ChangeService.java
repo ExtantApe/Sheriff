@@ -93,12 +93,12 @@ public final class ChangeService {
 
         // Checks that need the main thread: permissions and the whitelist.
         String[] pre = callMain(() -> {
-            if (!plugin.settings().ok()) return new String[]{"config_broken", "Sheriff's config is broken, so nothing was changed. " + plugin.settings().problems().get(0)};
-            if (!plugin.store().ready()) return new String[]{"luckperms_missing", "LuckPerms isn't running, so nothing was changed."};
+            if (!plugin.settings().ok()) return new String[]{"config_broken", "Sheriff's config is broken. No changes. " + plugin.settings().problems().get(0)};
+            if (!plugin.store().ready()) return new String[]{"luckperms_missing", "LuckPerms is off. Nothing changed."};
             if (!r.actor().isConsole()) {
                 Player admin = Bukkit.getPlayer(r.actor().uuid());
                 if (admin == null || !mayApprove(admin)) return new String[]{"not_permitted", "You don't have permission to approve people or change profiles."};
-                if (admin.getUniqueId().equals(r.target())) return new String[]{"self", "You can't approve yourself or change your own profiles. Ask another admin."};
+                if (admin.getUniqueId().equals(r.target())) return new String[]{"self", "You can't approve or change your own access."};
             }
             boolean listed = Bukkit.getOfflinePlayer(r.target()).isWhitelisted();
             // Someone new on an offline server: their name must not match a whitelisted one apart from capitals.
