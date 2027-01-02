@@ -63,7 +63,7 @@ public final class WorldAccess implements Listener {
         if (player.isInsideVehicle()) player.leaveVehicle();
         player.teleportAsync(lobby.getSpawnLocation()).thenAccept(ok -> {
             if (ok) {
-                player.sendMessage(Component.text(world + " closed to you. Your things there are safe.", NamedTextColor.YELLOW));
+                player.sendMessage(Component.text(world + " is closed to you. Back in the lobby; your things are safe.", NamedTextColor.YELLOW));
                 plugin.getLogger().info("Sent " + player.getName() + " from " + world + " to " + lobby.getName() + ", since their profiles no longer open it.");
             } else {
                 plugin.getLogger().warning("Couldn't move " + player.getName() + " out of " + world + ". Another plugin may have blocked the teleport.");
